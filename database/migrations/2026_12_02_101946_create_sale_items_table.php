@@ -20,7 +20,7 @@ return new class extends Migration
             $table->foreignId('product_id')
                 ->constrained()
                 ->restrictOnDelete();
-            $table->integer('quantity');
+            $table->unsignedInteger('quantity');
             $table->unsignedInteger('unit_price');
             $table->timestamps();
         });
