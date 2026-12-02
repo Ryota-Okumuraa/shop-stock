@@ -18,6 +18,6 @@ class SaleItem extends Model
     // 販売詳細は一つの商品に紐づく
     public function product(): BelongsTo
     {
-        return $this->belongsTo(Product::class);
+        return $this->belongsTo(Product::class)->withTrashed();;
     }
 }
