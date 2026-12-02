@@ -18,7 +18,7 @@ class Sale extends Model
         ];
     }
 
-    // 販売は一人のユーザーに紐ずく
+    // 販売は一人のユーザーに紐づく
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
