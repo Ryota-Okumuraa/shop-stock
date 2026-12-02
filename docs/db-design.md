@@ -11,6 +11,8 @@ users {
   bigint id PK
   string name
   string email UK
+  timestamp email_verified_at "nullable"
+  string remember_token "nullable"
   string password
   string role
   timestamp created_at
@@ -28,9 +30,9 @@ products {
   bigint id PK
   bigint category_id FK
   string name
-  bigint price
-  bigint stock
-  bigint alert_threshold
+  int price
+  int stock
+  int alert_threshold
   timestamp deleted_at "nullable"
   timestamp created_at
   timestamp updated_at
@@ -41,7 +43,7 @@ stock_movements {
   bigint product_id FK
   bigint user_id FK
   string type
-  bigint quantity "入荷はプラス、出庫・売上はマイナス"
+  int quantity "入荷はプラス、出庫・売上はマイナス"
   string note "nullable"
   timestamp created_at
   timestamp updated_at
@@ -50,7 +52,7 @@ stock_movements {
 sales {
   bigint id PK
   bigint user_id FK
-  bigint total
+  int total
   timestamp sold_at
   timestamp created_at
   timestamp updated_at
@@ -60,8 +62,8 @@ sale_items {
   bigint id PK
   bigint sale_id FK
   bigint product_id FK
-  bigint quantity
-  bigint unit_price
+  int quantity
+  int unit_price
   timestamp created_at
   timestamp updated_at
 }
