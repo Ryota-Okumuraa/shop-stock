@@ -1,5 +1,5 @@
-import type { LucideIcon } from 'lucide-vue-next';
 import type { PageProps } from '@inertiajs/core';
+import type { LucideIcon } from 'lucide-vue-next';
 
 export interface Auth {
     user: User;
@@ -38,6 +38,11 @@ export interface User {
     email_verified_at: string | null;
     created_at: string;
     updated_at: string;
+}
+
+export interface Category {
+    id: number;
+    name: string;
 }
 
 export type BreadcrumbItemType = BreadcrumbItem;
