@@ -25,7 +25,7 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render('categories/Create');
     }
 
     /**
@@ -33,7 +33,18 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255', 'unique:categories,name'],
+        ], [
+            'name.required' => 'カテゴリ名を入力してください',
+            'name.string' => '文字を入力してください',
+            'name.max' => 'カテゴリ名は:max文字以内で入力してください',
+            'name.unique' => 'すでにその名前は使われています',
+        ]);
+
+        Category::create($validated);
+
+        return redirect()->route('categories.index');
     }
 
     /**

@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import  AppLayout from '@/layouts/AppLayout.vue';
-import { type BreadcrumbItem } from '@/types';
-import { Head } from '@inertiajs/vue3';
+import { Button } from '@/components/ui/button';
+import AppLayout from '@/layouts/AppLayout.vue';
+import { type BreadcrumbItem, Category } from '@/types';
+import { Head, Link } from '@inertiajs/vue3';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -14,12 +15,6 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
 ];
 
-// 仮おき
-type Category = {
-  id: number;
-  name: string;
-}
-
 defineProps<{
     categories: Category[];
 }>();
@@ -28,34 +23,33 @@ defineProps<{
 <template>
     <Head title="Category" />
 
-  <AppLayout :breadcrumbs="breadcrumbs">
-    <div class="p-4">
-        <h1 class="mb-4 text-xl font-bold">カテゴリ一覧</h1>
+    <AppLayout :breadcrumbs="breadcrumbs">
+        <div class="p-4">
+            <div class="mb-4 flex items-center justify-between">
+                <h1 class="text-xl font-bold">カテゴリ一覧</h1>
+                <Button as-child>
+                    <Link :href="route('categories.create')">追加</Link>
+                </Button>
+            </div>
 
-        <!-- 0件のとき -->
-        <p v-if="categories.length === 0" class="text-sm text-muted-foreground">
-            カテゴリはまだありません。
-        </p>
+            <!-- 0件のとき -->
+            <p v-if="categories.length === 0" class="text-sm text-muted-foreground">カテゴリはまだありません。</p>
 
-        <!-- 1件以上のとき -->
-        <table v-else class="w-full text-sm">
-            <thead>
-                <tr class="border-b text-left">
-                    <th class="px-3 py-2">ID</th>
-                    <th class="px-3 py-2">名前</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr
-                    v-for="category in categories"
-                    :key="category.id"
-                    class="border-b"
-                >
-                    <td class="px-3 py-2">{{ category.id }}</td>
-                    <td class="px-3 py-2">{{ category.name }}</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-  </AppLayout>
+            <!-- 1件以上のとき -->
+            <table v-else class="w-full text-sm">
+                <thead>
+                    <tr class="border-b text-left">
+                        <th class="px-3 py-2">ID</th>
+                        <th class="px-3 py-2">名前</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="category in categories" :key="category.id" class="border-b">
+                        <td class="px-3 py-2">{{ category.id }}</td>
+                        <td class="px-3 py-2">{{ category.name }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </AppLayout>
 </template>
