@@ -17,7 +17,7 @@ class CategoryController extends Controller
         $categories = Category::orderBy('name')->get();
 
         return Inertia::render('categories/Index', [
-            'categories' => $categories
+            'categories' => $categories,
         ]);
     }
 
@@ -39,7 +39,7 @@ class CategoryController extends Controller
                 'required',
                 'string',
                 'max:255',
-                'unique:categories,name'
+                'unique:categories,name',
             ],
         ], [
             'name.required' => 'カテゴリ名を入力してください',
@@ -90,8 +90,16 @@ class CategoryController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Category $category)
     {
-        //
+        if ($category->products()->withTrashed()->exists()) {
+            return back()->withErrors([
+                'category' => '商品が登録されているため削除できません',
+            ]);
+        }
+
+        $category->delete();
+
+        return redirect()->route('categories.index');
     }
 }
