@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { type BreadcrumbItem, Category } from '@/types';
+import { type BreadcrumbItem, type Category } from '@/types';
 import { Head, Link } from '@inertiajs/vue3';
 
 const breadcrumbs: BreadcrumbItem[] = [
@@ -41,12 +41,16 @@ defineProps<{
                     <tr class="border-b text-left">
                         <th class="px-3 py-2">ID</th>
                         <th class="px-3 py-2">名前</th>
+                        <th class="px-3 pu-2"></th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr v-for="category in categories" :key="category.id" class="border-b">
                         <td class="px-3 py-2">{{ category.id }}</td>
                         <td class="px-3 py-2">{{ category.name }}</td>
+                        <td class="px-3 py-3 text-right">
+                          <Link :href="route('categories.edit', { category: category.id })">編集</Link>
+                        </td>
                     </tr>
                 </tbody>
             </table>
