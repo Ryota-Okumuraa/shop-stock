@@ -27,7 +27,7 @@ const props = defineProps<{
 }>();
 
 const form = useForm({
-      name: props.category.name,
+    name: props.category.name,
 });
 
 const submit = () => {
