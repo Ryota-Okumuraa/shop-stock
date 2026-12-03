@@ -1,0 +1,61 @@
+<script setup lang="ts">
+import  AppLayout from '@/layouts/AppLayout.vue';
+import { type BreadcrumbItem } from '@/types';
+import { Head } from '@inertiajs/vue3';
+
+const breadcrumbs: BreadcrumbItem[] = [
+    {
+        title: 'Dashboard',
+        href: '/dashboard',
+    },
+    {
+        title: 'Categories',
+        href: '/categories',
+    },
+];
+
+// 仮おき
+type Category = {
+  id: number;
+  name: string;
+}
+
+defineProps<{
+    categories: Category[];
+}>();
+</script>
+
+<template>
+    <Head title="Category" />
+
+  <AppLayout :breadcrumbs="breadcrumbs">
+    <div class="p-4">
+        <h1 class="mb-4 text-xl font-bold">カテゴリ一覧</h1>
+
+        <!-- 0件のとき -->
+        <p v-if="categories.length === 0" class="text-sm text-muted-foreground">
+            カテゴリはまだありません。
+        </p>
+
+        <!-- 1件以上のとき -->
+        <table v-else class="w-full text-sm">
+            <thead>
+                <tr class="border-b text-left">
+                    <th class="px-3 py-2">ID</th>
+                    <th class="px-3 py-2">名前</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr
+                    v-for="category in categories"
+                    :key="category.id"
+                    class="border-b"
+                >
+                    <td class="px-3 py-2">{{ category.id }}</td>
+                    <td class="px-3 py-2">{{ category.name }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+  </AppLayout>
+</template>
