@@ -7,6 +7,10 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem, type Category } from '@/types';
 import { Head, useForm } from '@inertiajs/vue3';
 
+const props = defineProps<{
+    category: Category;
+}>();
+
 const breadcrumbs: BreadcrumbItem[] = [
     {
         title: 'Dashboard',
@@ -18,13 +22,9 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
     {
         title: 'Edit',
-        href: '/categories/${props.category.id}/edit',
+        href: `/categories/${props.category.id}/edit`,
     },
 ];
-
-const props = defineProps<{
-    category: Category;
-}>();
 
 const form = useForm({
     name: props.category.name,
