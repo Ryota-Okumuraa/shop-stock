@@ -85,7 +85,7 @@ const destroy = () => {
                         <td class="px-3 py-2">
                             <div class="flex justify-end gap-3">
                                 <Link :href="route('categories.edit', { category: category.id })">編集</Link>
-                                <button type="button" class="text-destructive" :disabeld="processing" @click="openDelete(category)">削除</button>
+                                <button type="button" class="text-destructive" :disabled="processing" @click="openDelete(category)">削除</button>
                             </div>
                         </td>
                     </tr>
