@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('sales', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')
-            ->constrained()
-            ->restrictOnDelete();
+                ->constrained()
+                ->restrictOnDelete();
             $table->unsignedInteger('total');
             $table->timestamp('sold_at');
             $table->timestamps();
