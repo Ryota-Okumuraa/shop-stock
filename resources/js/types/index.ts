@@ -45,4 +45,13 @@ export interface Category {
     name: string;
 }
 
+export interface Product {
+    id: number;
+    category: Category;
+    name: string;
+    price: number;
+    stock: number;
+    alert_threshold: number;
+}
+
 export type BreadcrumbItemType = BreadcrumbItem;

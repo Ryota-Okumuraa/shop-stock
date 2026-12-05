@@ -66,10 +66,8 @@ const destroy = () => {
                 </Button>
             </div>
 
-            <!-- 0件のとき -->
             <p v-if="categories.length === 0" class="text-sm text-muted-foreground">カテゴリはまだありません。</p>
 
-            <!-- 1件以上のとき -->
             <table v-else class="w-full text-sm">
                 <thead>
                     <tr class="border-b text-left">
