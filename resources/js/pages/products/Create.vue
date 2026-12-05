@@ -76,12 +76,18 @@ const submit = () => {
                 </div>
                 <div class="grid gap-2">
                     <Label for="category_id">カテゴリ</Label>
-                    <select id="category_id" v-model="form.category_id" class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">
+                    <select 
+                        id="category_id"
+                        v-model="form.category_id"
+                        class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm"
+                        required
+                    >
                         <option :value="null" disabled>選択してください</option>
                         <option v-for="category in categories" :key="category.id" :value="category.id">
                             {{ category.name }}
                         </option>
                     </select>
+                    <InputError class="mt-2" :message="form.errors.category_id" />
                 </div>
                 <div class="flex items-center gap-4">
                     <Button :disabled="form.processing">Save</Button>
