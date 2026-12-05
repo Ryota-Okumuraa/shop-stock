@@ -65,7 +65,7 @@ const destroy = () => {
                 </Button>
             </div>
 
-            <p v-if="products.length === 0" class="text-sm text-muted-foreground">カテゴリはまだありません。</p>
+            <p v-if="products.length === 0" class="text-sm text-muted-foreground">商品はまだありません。</p>
 
             <table v-else class="w-full text-sm">
                 <thead>
