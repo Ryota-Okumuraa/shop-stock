@@ -59,7 +59,7 @@ const submit = () => {
                 </div>
                 <div class="grid gap-2">
                     <Label for="stock">在庫</Label>
-                    <Input id="stock" class="mt-1 block w-full" v-model="form.stock" required autocomplete="stock" placeholdergtia="例：100" />
+                    <Input id="stock" class="mt-1 block w-full" v-model="form.stock" required autocomplete="stock" placeholder="例：100" />
                     <InputError class="mt-2" :message="form.errors.stock" />
                 </div>
                 <div class="grid gap-2">
