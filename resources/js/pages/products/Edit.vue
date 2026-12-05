@@ -23,7 +23,7 @@ const breadcrumbs: BreadcrumbItem[] = [
     },
     {
         title: 'Edit',
-        href: `/Products/${props.product.id}/edit`,
+        href: `/products/${props.product.id}/edit`,
     },
 ];
 
