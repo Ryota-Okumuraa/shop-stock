@@ -54,12 +54,12 @@ const submit = () => {
                 </div>
                 <div class="grid gap-2">
                     <Label for="price">値段</Label>
-                    <Input id="price" class="mt-1 block w-full" v-model="form.price" required autocomplete="price" placehplder="例：100" />
+                    <Input id="price" class="mt-1 block w-full" v-model="form.price" required autocomplete="price" placeholder="例：100" />
                     <InputError class="mt-2" :message="form.errors.price" />
                 </div>
                 <div class="grid gap-2">
                     <Label for="stock">在庫</Label>
-                    <Input id="stock" class="mt-1 block w-full" v-model="form.stock" required autocomplete="stock" placehplder="例：100" />
+                    <Input id="stock" class="mt-1 block w-full" v-model="form.stock" required autocomplete="stock" placeholdergtia="例：100" />
                     <InputError class="mt-2" :message="form.errors.stock" />
                 </div>
                 <div class="grid gap-2">
@@ -70,7 +70,7 @@ const submit = () => {
                         v-model="form.alert_threshold"
                         required
                         autocomplete="alert_threshold"
-                        placehplder="例：10"
+                        placeholder="例：10"
                     />
                     <InputError class="mt-2" :message="form.errors.alert_threshold" />
                 </div>
