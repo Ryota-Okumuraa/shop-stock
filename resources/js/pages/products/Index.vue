@@ -2,9 +2,13 @@
 import Button from '@/components/ui/button/Button.vue';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import AppLayout from '@/layouts/AppLayout.vue';
-import { type BreadcrumbItem, type Product } from '@/types';
+import { type BreadcrumbItem, type Category, type Product } from '@/types';
 import { Head, Link, router } from '@inertiajs/vue3';
 import { ref } from 'vue';
+
+interface ProductDetail extends Product {
+    category: Category;
+}
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -18,7 +22,7 @@ const breadcrumbs: BreadcrumbItem[] = [
 ];
 
 defineProps<{
-    products: Product[];
+    products: ProductDetail[];
 }>();
 
 const open = ref(false);

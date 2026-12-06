@@ -93,7 +93,10 @@ class ProductController extends Controller
 
     public function show(Product $product)
     {
-        $product->load('category');
+        $product->load([
+            'category',
+            'stockMovements' => fn ($query) => $query->latest()->with('user:id,name'),
+        ]);
 
         return Inertia::render('products/Show', [
             'product' => $product,

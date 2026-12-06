@@ -76,7 +76,7 @@ const submit = () => {
                 </div>
                 <div class="grid gap-2">
                     <Label for="category_id">カテゴリ</Label>
-                    <select 
+                    <select
                         id="category_id"
                         v-model="form.category_id"
                         class="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm"
