@@ -95,7 +95,7 @@ class ProductController extends Controller
     {
         $product->load([
             'category',
-            'stockMovements' => fn ($query) => $query->latest()->with('user:id,name'),
+            'stockMovements' => fn($query) => $query->latest()->limit(20)->with('user:id,name'),
         ]);
 
         return Inertia::render('products/Show', [
