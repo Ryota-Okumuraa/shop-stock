@@ -43,15 +43,44 @@ export interface User {
 export interface Category {
     id: number;
     name: string;
+    created_at: string;
+    updated_at: string;
 }
+
+export type StockMovementType = 'initial' | 'purchase' | 'sale' | 'disposal' | 'adjustment';
+
+export interface StockMovement {
+    id: number;
+    type: StockMovementType;
+    user_id: number;
+    quantity: number;
+    note: string;
+    created_at: string;
+    updated_at: string;
+    product: Product[];
+}
+
+export const stockMovementTypeLabels: Record<StockMovementType, string> = {
+    initial: '初期在庫',
+    purchase: '入荷',
+    sale: '販売',
+    disposal: '廃棄',
+    adjustment: '調整',
+};
 
 export interface Product {
     id: number;
-    category: Category;
+    category_id: number;
     name: string;
     price: number;
     stock: number;
     alert_threshold: number;
+    deleted_at: string;
+    created_at: string;
+    updated_at: string;
+    category?: Category;
+    stockMovements?: StockMovement[];
+    // saleItems?: SaleItem[];
 }
 
 export type BreadcrumbItemType = BreadcrumbItem;
