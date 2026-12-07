@@ -56,7 +56,7 @@ class SaleController extends Controller
                 $product = $products->get($item['product_id']);
 
                 if (! $product) {
-                    $errors["items.{$index}.prodcut_id"] = '選べない商品が含まれています。';
+                    $errors["items.{$index}.product_id"] = '選べない商品が含まれています。';
                 } elseif ($product->stock < $item['quantity']) {
                     $errors["items.{$index}.quantity"] = "「{$product->name}」の在庫が足りません（現在の在庫：{$product->stock}）";
                 }
