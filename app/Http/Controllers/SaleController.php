@@ -9,9 +9,17 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Inertia\Inertia;
 
 class SaleController extends Controller
 {
+    public function create()
+    {
+        return Inertia::render('sales/Create', [
+            'products' => Product::orderBy('name')->get(['id', 'name', 'price', 'stock']),
+        ]);
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([

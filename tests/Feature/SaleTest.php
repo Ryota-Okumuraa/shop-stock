@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\Sale;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
 class SaleTest extends TestCase
@@ -157,5 +158,17 @@ class SaleTest extends TestCase
         $this->assertDatabaseEmpty('sale_items');
         $this->assertDatabaseEmpty('stock_movements');
         $this->assertDatabaseHas('products', ['id' => $deleted->id, 'stock' => 10]);
+    }
+
+    public function test_user_can_view_sale_register(): void
+    {
+        $user = User::factory()->create();
+        Product::factory()->create();
+        Product::factory()->trashed()->create();
+
+        $response = $this->actingAs($user)->get(route('sales.create'));
+
+        $response->assertOk();
+        $response->assertInertia(fn (Assert $page) => $page->component('sales/Create')->has('products', 1));
     }
 }
