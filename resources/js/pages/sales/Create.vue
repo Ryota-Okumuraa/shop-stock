@@ -26,7 +26,7 @@ const breadcrumbs: BreadcrumbItem[] = [
         href: '/dashboard',
     },
     {
-        title: '会計',
+        title: 'Sales',
         href: '/sales/create',
     },
 ];
